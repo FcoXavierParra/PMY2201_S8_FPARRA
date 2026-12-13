@@ -1,0 +1,13 @@
+# Compilación y caché de Gradle / Android Studio
+build/
+**/build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+
+# Propiedades locales (ruta del SDK) y archivos comprimidos de entrega
+local.properties
+*.zip
+*.apk
+*.aab

@@ -1,0 +1,1 @@
+I/ConectividadReceiver(16132): Wi-Fi conectada: 1 pedidos pendientes para sincronizar

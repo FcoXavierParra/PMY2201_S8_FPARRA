@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Notificaciones (Android 13+), servicio en primer plano y estado de red para el Broadcast Receiver -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!-- Permiso propio para leer el Content Provider. "signature": solo apps firmadas con la misma clave -->
+    <permission
+        android:name="com.example.pizzeria.permission.LEER_PEDIDOS"
+        android:protectionLevel="signature" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PizzeriaApp"
+        tools:targetApi="34">
+
+        <!-- Activity principal (pantalla de inicio) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.PizzeriaApp">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Activities secundarias: se abren con intents explícitos desde MainActivity -->
+        <activity
+            android:name=".PedidosActivity"
+            android:exported="false"
+            android:label="@string/pedidos"
+            android:theme="@style/Theme.PizzeriaApp" />
+        <activity
+            android:name=".NuevoPedidoActivity"
+            android:exported="false"
+            android:label="@string/nuevo_pedido"
+            android:theme="@style/Theme.PizzeriaApp"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ClientesActivity"
+            android:exported="false"
+            android:label="@string/clientes"
+            android:theme="@style/Theme.PizzeriaApp" />
+
+        <!-- Intent filter: abre la confirmación desde pizzeria://pedido/{id} -->
+        <activity
+            android:name=".ConfirmacionPedidoActivity"
+            android:exported="true"
+            android:label="@string/confirmacion"
+            android:theme="@style/Theme.PizzeriaApp">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="pizzeria" android:host="pedido" />
+            </intent-filter>
+        </activity>
+
+        <!-- Started Service en primer plano para avisar el estado del pedido -->
+        <service
+            android:name=".servicios.SeguimientoService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Content Provider para exportar la lista de pedidos a otras apps -->
+        <provider
+            android:name=".proveedor.PedidosProvider"
+            android:authorities="com.example.pizzeria.provider"
+            android:exported="true"
+            android:readPermission="com.example.pizzeria.permission.LEER_PEDIDOS" />
+    </application>
+
+</manifest>

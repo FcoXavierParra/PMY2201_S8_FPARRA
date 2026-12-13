@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Pancho\'s Pizzería</string>
+    <string name="pedidos">Pedidos</string>
+    <string name="nuevo_pedido">Nuevo pedido</string>
+    <string name="clientes">Clientes y repartidores</string>
+    <string name="confirmacion">Confirmación de pedido</string>
+</resources>

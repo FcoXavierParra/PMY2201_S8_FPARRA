@@ -1,0 +1,26 @@
+E9 - ContentProvider PedidosProvider (com.example.pizzeria.provider)
+====================================================================
+
+Verificación 1 - Consulta SIN permiso (desde adb shell, sin la firma de la app):
+  Comando:
+    adb shell content query --uri content://com.example.pizzeria.provider/pedidos
+  Resultado observado (terminal):
+    java.lang.SecurityException: Permission Denial: opening provider
+    com.example.pizzeria.proveedor.PedidosProvider ... requires
+    com.example.pizzeria.permission.LEER_PEDIDOS
+  Interpretación: el permiso de firma (protectionLevel="signature") bloquea
+  a cualquier app/cliente que no esté firmada con la misma clave.
+
+Verificación 2 - Consulta CON permiso (test instrumentado):
+  Clase: app/src/androidTest/.../ContentProviderTest.kt
+  Resultado: PASSED (dentro del paquete de la app, firmado con la misma clave).
+  Verifica: columnas _id, cliente, estado, total, fecha; el pedido semilla #1001
+  aparece en el cursor.
+
+Verificación 3 - Solo lectura:
+  insert / update / delete lanzan UnsupportedOperationException (ver
+  PedidosProvider.kt). Esto se cubre en el código; no se ejecutó una prueba
+  adb específica para estas operaciones.
+
+Nota honesta: la verificación 1 fue observada en la terminal y no quedó
+guardada como captura; la transcripción de arriba es la salida registrada.
