@@ -73,9 +73,9 @@ Dependencias: `app → ui → datos`, `ui → utilidades`, `datos → (nada)`.
 | Componente | Archivo | Evidencia de funcionamiento |
 |------------|---------|-----------------------------|
 | Activities + Intent explícito | `MainActivity`, `PedidosActivity`, … | E3, E4, E4b, pruebas `NavegacionTest` |
-| Service (foreground, dataSync) | `servicios/SeguimientoService.kt` | E7-dumpsys-notificacion.txt, E7b, `SeguimientoServiceTest` |
+| Service (foreground, dataSync) | `servicios/SeguimientoService.kt` | E7-notificacion-llegada-pancho.png, E7-dumpsys-notificacion.txt, `SeguimientoServiceTest` |
 | BroadcastReceiver (Wi-Fi) | `receptores/ConectividadReceiver.kt` | E8-wifi-receiver-log.txt |
-| BroadcastReceiver (batería, modo avión, hora) | `receptores/BateriaReceiver.kt`, `AvionReceiver.kt`, `HoraReceiver.kt` | Pendiente: captura de Inicio con batería baja y modo avión (`adb shell dumpsys battery set level 10`, `adb shell cmd connectivity airplane-mode enable`) |
+| BroadcastReceiver (batería, modo avión, hora) | `receptores/BateriaReceiver.kt`, `AvionReceiver.kt`, `HoraReceiver.kt` | E8b-bateria-baja-pancho.png, E8c-modo-avion-pancho.png |
 | ContentProvider (solo lectura) | `proveedor/PedidosProvider.kt` | E9-content-provider.txt, `ContentProviderTest` |
 | Intent implícito (compartir) | `Compartir.kt` | E10-intent-implicito-compartir.png |
 | Intent-filter (deep link) | `AndroidManifest.xml` (`pizzeria://pedido`) | E6-intent-filter-confirmacion.png |
@@ -134,25 +134,21 @@ Errores reales encontrados por las pruebas y corregidos:
 
 - La adaptación se verificó en el Pixel 4 y con un tamaño de tableta **simulado** en el mismo emulador (`adb shell wm size 1600x2560` y `wm density 240`). No se probó en un dispositivo físico ni en un segundo AVD.
 - E1/E2 (capturas del explorador de archivos y de Android Studio) **no se generaron**.
-- E7 (captura de la barra de notificaciones) resultó **no concluyente**: muestra una notificación del sistema. La evidencia válida es `E7-dumpsys-notificacion.txt`.
+- La notificación real en la barra de notificaciones se capturó en `E7-notificacion-llegada-pancho.png`; `E7-dumpsys-notificacion.txt` confirma el canal `seguimiento_pedidos`.
 - Los datos son **en memoria**: se pierden al cerrar la app.
 - La "llegada" del pedido es **simulada** (15 s), no proviene de un sistema de reparto real.
 - `connectedAndroidTest` desinstala la app al terminar; para revisar manualmente hay que volver a instalar con `installDebug`.
 
 ## 8. Contenido de la carpeta `evidencias/`
 
-- `E3-inicio.png` — pantalla de inicio
 - `E4-pedidos-listado.png` — listado de pedidos
-- `E4b-pedidos-en-camino.png` — pedido en camino con botones en una línea
 - `E5-formulario-validacion.png` — mensaje de validación
 - `E6-intent-filter-confirmacion.png` — deep link `pizzeria://pedido/{id}`
-- `E7-notificacion-segundo-plano.png` — inconclusa (ver limitaciones)
 - `E7-dumpsys-notificacion.txt` — notificaciones `seguimiento_pedidos` (id 1) y `Pedido #1001 llegó` (id 3001)
-- `E7b-notificacion-llegada.png` — notificación de llegada
 - `E8-wifi-receiver-log.txt` — "Wi-Fi conectada: 1 pedidos pendientes para sincronizar"
 - `E9-content-provider.txt` — denegación sin permiso y prueba con permiso
 - `E10-intent-implicito-compartir.png` — hoja de compartir con el texto del pedido
-- `E3-inicio-pancho.png` — pantalla de inicio con el nombre "Pancho's Pizzería" (reemplaza a E3 en la entrega)
+- `E3-inicio-pancho.png` — pantalla de inicio con el nombre "Pancho's Pizzería" (reemplaza al E3 anterior, que ya no se entrega)
 - `E4-pedidos-pancho.png` — listado con el pedido #1001 pendiente
 - `E4b-pedidos-en-camino-pancho.png` — pedido #1001 en camino con el aviso
 - `E7-notificacion-llegada-pancho.png` — notificación "Pedido #1001 llegó" en la barra de notificaciones
